@@ -1,0 +1,153 @@
+@import '@fontsource/bagel-fat-one/latin-400.css';
+@import '@fontsource/bagel-fat-one/latin-ext-400.css';
+@import '@fontsource-variable/bricolage-grotesque';
+@import 'tailwindcss';
+
+/* Paleta "cartaz de bloco na madrugada" */
+@theme {
+  --color-night: #140c2e;
+  --color-night-2: #22174d;
+  --color-night-3: #2f2266;
+  --color-paper: #f6ebd9;
+  --color-paper-2: #eadbc2;
+  --color-ink: #1a1230;
+  --color-sun: #ffd23f;
+  --color-frevo: #ff3e8a;
+  --color-mint: #19c39c;
+  --color-lilac: #9b5de5;
+
+  --font-display: 'Bagel Fat One', 'Arial Black', sans-serif;
+  --font-body: 'Bricolage Grotesque Variable', 'Trebuchet MS', sans-serif;
+
+  --animate-poster-in: poster-in 520ms cubic-bezier(0.2, 0.9, 0.25, 1.2) both;
+  --animate-stamp: stamp 360ms cubic-bezier(0.3, 1.6, 0.5, 1) both;
+  --animate-pulse-ring: pulse-ring 1.8s ease-out infinite;
+  --animate-sheet-up: sheet-up 320ms cubic-bezier(0.2, 0.9, 0.25, 1) both;
+  --animate-wiggle: wiggle 3.2s ease-in-out infinite;
+
+  @keyframes poster-in {
+    from {
+      opacity: 0;
+      transform: translateY(28px) rotate(var(--tilt, 0deg)) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) rotate(var(--tilt, 0deg)) scale(1);
+    }
+  }
+  @keyframes stamp {
+    0% {
+      transform: scale(1.6) rotate(-14deg);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1) rotate(-3deg);
+      opacity: 1;
+    }
+  }
+  @keyframes pulse-ring {
+    0% {
+      box-shadow: 0 0 0 0 rgb(255 210 63 / 0.7);
+    }
+    80%,
+    100% {
+      box-shadow: 0 0 0 14px rgb(255 210 63 / 0);
+    }
+  }
+  @keyframes sheet-up {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+  @keyframes wiggle {
+    0%,
+    100% {
+      transform: rotate(-2deg);
+    }
+    50% {
+      transform: rotate(2deg);
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-night text-paper font-body antialiased;
+    min-height: 100dvh;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 85% -10%, rgb(155 93 229 / 0.35), transparent 60%),
+      radial-gradient(ellipse 70% 45% at -10% 105%, rgb(255 62 138 / 0.22), transparent 60%),
+      radial-gradient(circle at 50% 40%, var(--color-night-2), var(--color-night) 70%);
+    background-attachment: fixed;
+  }
+  /* Grão de papel/muro sobre tudo. */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 60;
+    opacity: 0.13;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-sun);
+    outline-offset: 3px;
+  }
+  input[type='date']::-webkit-calendar-picker-indicator {
+    filter: invert(0.1);
+    cursor: pointer;
+  }
+}
+
+/* Sombra dura, deslocada, sem blur — cara de cartaz colado. */
+@utility hard-shadow {
+  box-shadow: 6px 6px 0 0 var(--shadow-color, var(--color-ink));
+}
+@utility hard-shadow-sm {
+  box-shadow: 3px 3px 0 0 var(--shadow-color, var(--color-ink));
+}
+
+@layer components {
+  /* Número do countdown com contorno e camadas deslocadas. */
+  .countdown-digits {
+    font-family: var(--font-display);
+    color: var(--color-sun);
+    -webkit-text-stroke: 3px var(--color-ink);
+    paint-order: stroke fill;
+    text-shadow:
+      5px 5px 0 var(--color-frevo),
+      10px 10px 0 var(--color-lilac),
+      15px 15px 0 var(--color-ink);
+  }
+  .field {
+    @apply w-full rounded-lg border-2 border-ink bg-white/70 px-3 py-2.5 text-ink font-semibold;
+    @apply placeholder:text-ink/40 focus:bg-white focus:outline-none;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-ink px-4 py-3 font-bold text-ink hard-shadow-sm;
+    @apply transition-transform active:translate-x-[3px] active:translate-y-[3px] active:shadow-none;
+    @apply disabled:opacity-40 disabled:pointer-events-none;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-extrabold uppercase tracking-[0.14em] text-ink/70;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
