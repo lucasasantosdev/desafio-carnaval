@@ -2,6 +2,16 @@
 
 Contagem regressiva de treino e dieta até o Carnaval. App instalável (PWA), mobile-first, que funciona offline e guarda tudo no próprio aparelho (`localStorage`) — sem backend, sem login.
 
+<p align="center">
+  <img src="docs/screenshots/home.webp" alt="Início: contagem regressiva, registro do dia, aderência e sequência" width="200">
+  <img src="docs/screenshots/calendar.webp" alt="Calendário do Desafio com o status de cada dia" width="200">
+  <img src="docs/screenshots/body.webp" alt="Corpo: nova medição, gráfico de evolução e histórico" width="200">
+</p>
+<p align="center">
+  <img src="docs/screenshots/onboarding.webp" alt="Onboarding: escolha do Dia D" width="200">
+  <img src="docs/screenshots/settings.webp" alt="Ajustes: datas, plano semanal, medidas e backup" width="200">
+</p>
+
 ## O que faz
 
 - **Countdown** em dias até o Dia D (padrão: sábado de Carnaval, 06/02/2027).
